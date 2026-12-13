@@ -111,6 +111,72 @@
     });
   }
 
+  // Photo lightbox (every page): click any .photo-zoom-trigger photo to open
+  // it centred on screen in one shared popup. Native <dialog> handles Esc and
+  // focus return; this wires triggers, the close button, and click-outside.
+  var portraitTriggers = document.querySelectorAll(".photo-zoom-trigger");
+  if (portraitTriggers.length) {
+    var portraitDialog = document.getElementById("portrait-dialog");
+    if (!portraitDialog) {
+      portraitDialog = document.createElement("dialog");
+      portraitDialog.className = "portrait-dialog";
+      portraitDialog.id = "portrait-dialog";
+      portraitDialog.setAttribute("aria-label", "Portrait of Abraham Nosa Aigbokhan, enlarged");
+      portraitDialog.innerHTML =
+        '<button type="button" class="portrait-close" aria-label="Close enlarged portrait">×</button>' +
+        '<figure class="portrait-figure">' +
+        '<img alt="Portrait of Abraham Nosa Aigbokhan" width="400" height="400" />' +
+        "<figcaption><strong>Abraham Nosa Aigbokhan</strong>" +
+        '<span class="mono dim">ABUJA · REMOTE-FIRST — CLICK OUTSIDE OR PRESS ESC TO CLOSE</span>' +
+        "</figcaption></figure>";
+      document.body.appendChild(portraitDialog);
+    }
+    var portraitClose = portraitDialog.querySelector(".portrait-close");
+    var portraitImg = portraitDialog.querySelector(".portrait-figure img");
+    var activeTrigger = null;
+    function closePortrait() {
+      if (typeof portraitDialog.close === "function") {
+        portraitDialog.close();
+      } else {
+        portraitDialog.removeAttribute("open");
+        if (activeTrigger) {
+          activeTrigger.setAttribute("aria-expanded", "false");
+          activeTrigger = null;
+        }
+      }
+    }
+    portraitTriggers.forEach(function (trigger) {
+      trigger.addEventListener("click", function () {
+        if (portraitDialog.open) return;
+        var triggerImg = trigger.querySelector("img");
+        if (triggerImg && portraitImg) {
+          portraitImg.src = triggerImg.currentSrc || triggerImg.src;
+          portraitImg.alt = triggerImg.alt || "Portrait of Abraham Nosa Aigbokhan";
+        }
+        activeTrigger = trigger;
+        if (typeof portraitDialog.showModal === "function") {
+          portraitDialog.showModal();
+        } else {
+          portraitDialog.setAttribute("open", "");
+        }
+        trigger.setAttribute("aria-expanded", "true");
+        if (portraitClose) portraitClose.focus();
+      });
+    });
+    if (portraitClose) {
+      portraitClose.addEventListener("click", closePortrait);
+    }
+    portraitDialog.addEventListener("click", function (e) {
+      if (e.target === portraitDialog) closePortrait();
+    });
+    portraitDialog.addEventListener("close", function () {
+      if (activeTrigger) {
+        activeTrigger.setAttribute("aria-expanded", "false");
+        activeTrigger = null;
+      }
+    });
+  }
+
   // Minimal scroll reveal (section heads only, not everything)
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce && "IntersectionObserver" in window) {
