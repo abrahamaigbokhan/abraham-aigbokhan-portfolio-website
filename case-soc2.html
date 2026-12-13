@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case study: SOC 2 zero to Type II attestation and reattestation | Abraham Nosa Aigbokhan</title>
+  <meta name="description" content="How a SOC 2 program was built from zero to Type II attestation (Jan 2025–Mar 2025) and sustained through Type II reattestation (Mar 2026–Jun 2026): scoping, controls, Vanta evidence, Prescient Security audit." />
+  <meta property="og:title" content="Case study: SOC 2 zero to Type II attestation and reattestation" />
+  <meta property="og:description" content="Control framework, evidence pipeline, audit engagement, reattestation: what ownership actually meant." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230A0C0A'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%23C8F04A'>A/</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"SOC 2 zero to Type II attestation and reattestation","author":{"@type":"Person","name":"Abraham Nosa Aigbokhan"}}
+  </script>
+  <style>
+    .case-meta{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px;padding:0;list-style:none}
+    .case-meta li{border:1px solid var(--line);border-radius:var(--radius-s);padding:4px 12px;color:var(--muted)}
+    .case-body{max-width:74ch}
+    .case-body h2{font-family:var(--font-h);font-size:1.2rem;margin:32px 0 10px;color:var(--text)}
+    .case-body p,.case-body li{color:var(--muted)}
+    .case-body ul{padding-left:20px}
+    .case-body li{margin-bottom:6px}
+    .case-body strong{color:var(--text)}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="statusbar" role="status" aria-label="Availability status">
+    <div class="wrap statusbar-in">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Open to fully remote / international roles</span>
+      <span class="sep" aria-hidden="true">·</span>
+      <span class="mono">CASE STUDY · SOC 2 TYPE II</span>
+    </div>
+  </div>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="index.html" aria-label="Home">ANA<span class="brand-suffix">://</span></a>
+      <nav aria-label="Primary">
+        <a href="practice.html">Practice</a>
+        <a href="experience.html">Experience</a>
+        <a href="stack.html">Stack</a>
+        <a href="builds.html">Builds</a>
+        <a href="soc2.html">SOC 2</a>
+        <a href="contact.html" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section wrap">
+      <p class="roleline mono">CASE STUDY · JEAN EDWARDS CONSULTING · 4 COUNTRIES + DISTRIBUTED REMOTE</p>
+      <h1 class="page-h">SOC 2: from zero to Type II attestation, then reattestation.</h1>
+      <ul class="case-meta mono">
+        <li>Role: program owner + SME</li>
+        <li>Auditor: Prescient Security</li>
+        <li>Tooling: Vanta</li>
+        <li>Initial Type II attestation: Jan 2025–Mar 2025</li>
+        <li>Type II reattestation: Mar 2026–Jun 2026</li>
+        <li>Outcome: Type I → Type II attested → Type II reattested, audit-ready sustained</li>
+      </ul>
+      <div class="case-body">
+        <h2>Starting point</h2>
+        <p>No formal compliance framework. A distributed workforce across Nigeria, the UK, South Africa, Latvia, and remote staff across Europe, the US, and Africa, with hybrid identity, cross-country networks, and no unified control language to show clients. The mandate: scope Trust Services Criteria and build a program that would survive a real audit, not just read well on paper.</p>
+        <h2>Phase 1: scope and risk assessment</h2>
+        <ul>
+          <li>Scoped applicable Trust Services Criteria to actual business operations and client commitments.</li>
+          <li>Ran the risk assessment first, so controls traced to risks instead of existing as checkbox items.</li>
+          <li>Mapped data flows and access paths across hybrid identity (Azure AD / Microsoft 365) and office networks.</li>
+        </ul>
+        <h2>Phase 2: build the control framework</h2>
+        <ul>
+          <li><strong>Identity and access:</strong> MFA everywhere it mattered, RBAC, joiner-mover-leaver account lifecycle, periodic access reviews.</li>
+          <li><strong>Endpoint and network:</strong> endpoint protection and hardening, patching cadence, firewall/VPN segmentation, encryption standards.</li>
+          <li><strong>Baseline hardening to CIS Benchmarks:</strong> aligned servers, endpoints, cloud configurations and network devices to CIS Benchmarks across three countries on two continents, reducing configuration drift and strengthening the organizational security posture.</li>
+          <li><strong>Operations:</strong> vulnerability management, log monitoring with SIEM/EDR oversight, incident response plan, DR/BCP, vendor risk management, GDPR-aligned data protection.</li>
+          <li><strong>People:</strong> security awareness, policies and SOPs written for the staff who had to follow them, plus a 3-person delivery team I led.</li>
+        </ul>
+        <h2>Phase 3: evidence that runs itself</h2>
+        <p>Administered the program on Vanta end-to-end: continuous control monitoring, automated evidence collection, and remediation tracking. The point was a program that stays audit-ready between audits, which is exactly what the reattestation proved.</p>
+        <h2>Phase 4: audit and reattestation</h2>
+        <p>Managed the full audit engagement with Prescient Security through Type I and Type II attestation (audit period Jan 2025–Mar 2025), then led the Type II reattestation (audit period Mar 2026–Jun 2026): ongoing control monitoring, evidence collection, and risk reassessment. Reattestation is the harder test. It proves the controls lived in operations, not in a binder.</p>
+        <h2>Compounding wins</h2>
+        <p>The same ownership mindset produced the win-acme DNS-01 automation that cut certificate-management toil ~90% and ended expiry outages. Compliance pressure turned into engineering automation.</p>
+        <h2>Lessons I'd reuse anywhere</h2>
+        <ul>
+          <li>Risk assessment before controls; every control should answer "which risk?"</li>
+          <li>Write procedures for the tired on-call engineer, not the auditor.</li>
+          <li>Automate evidence collection early. Manual screenshots don't survive staff turnover.</li>
+          <li>Reattestation readiness is the real metric; attestation is a snapshot.</li>
+        </ul>
+        <div class="hero-actions" style="margin-top:28px">
+          <a class="btn-solid" href="contact.html">Discuss a compliance program</a>
+          <a class="btn-ghost mono" href="soc2.html">← Back to SOC 2 overview</a>
+        </div>
+      </div>
+      <nav class="pager mono" aria-label="Page navigation">
+        <a href="soc2.html">← SOC 2 overview</a>
+        <a href="build-log.html">Next: Build log →</a>
+      </nav>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot-in mono">
+      <span>© <span id="yr"></span> Abraham Nosa Aigbokhan</span>
+      <span>Abuja · Remote-first</span>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
